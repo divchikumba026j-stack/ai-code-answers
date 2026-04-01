@@ -28,6 +28,7 @@ class Task:
         self.due_date = due_date
         self.completed_at = None
         self.tags = tags or []
+        self.assigned_to = None
 
     def update(self, **kwargs):
         for key, value in kwargs.items():

@@ -2,6 +2,12 @@ from datetime import datetime
 
 from models import TaskStatus, TaskPriority
 
+
+def get_current_user():
+    """Return the identifier of the current logged-in user (stubbed)."""
+    return "current_user"
+
+
 def calculate_task_score(task):
     """Calculate a priority score for a task based on multiple factors."""
     # Base priority weights
@@ -36,6 +42,10 @@ def calculate_task_score(task):
     # Boost score for tasks with certain tags
     if any(tag in ["blocker", "critical", "urgent"] for tag in task.tags):
         score += 8
+
+    # Boost score for tasks assigned to the current user
+    if getattr(task, "assigned_to", None) == get_current_user():
+        score += 12
 
     # Boost score for recently updated tasks
     days_since_update = (datetime.now() - task.updated_at).days
